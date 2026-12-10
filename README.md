@@ -1,6 +1,6 @@
-> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
-
 # Remote
+
+> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
 
 **Remote support for humans, without giving the internet a path into the
 broker.**
@@ -25,6 +25,10 @@ There is one lane:
 No agent installs, no inbound client ports, no keyboard or mouse injection, and
 no remote-control target. The administrator only views a screen the user chose
 to share.
+
+<img src="docs/support.svg" alt="Remote Support icon" width="96" height="96">
+
+[![blog.bergling.net](https://img.shields.io/badge/blog-blog.bergling.net-21759b?logo=wordpress&logoColor=white)](https://blog.bergling.net)
 
 ---
 
