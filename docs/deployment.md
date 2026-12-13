@@ -217,6 +217,7 @@ Expected:
 
 - `/healthz` returns JSON with `"status":"ok"` and the current phase.
 - Public and admin pages return `200` over HTTPS.
+- `/meshcentral` returns `200` and contains no live endpoints or internal links.
 - `/admin` requires a password or passkey; the public page does not expose admin routes.
 - `/api/meta` returns the demo flag and support name.
 - The bootstrap URL is absent from logs after setup.

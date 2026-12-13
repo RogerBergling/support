@@ -43,6 +43,39 @@ current Phase 2 UI, including the admin history and ticket actions.
 
 ---
 
+## Public pages and downloads
+
+The public application serves:
+
+| Page | Purpose |
+| --- | --- |
+| `/` | Ticket form, status, screen sharing, chat, and client downloads |
+| `/meshcentral` | Educational MeshCentral technical overview |
+
+The MeshCentral page intentionally contains no live endpoints, hostnames,
+credentials, internal addresses, personal links, or customer data.
+
+The front page downloads are hosted on `files.bergling.net`:
+
+| Platform | Primary download | Folder |
+| --- | --- | --- |
+| Windows | [MeshCentral Assistant](https://files.bergling.net/f/5ntESNaMTdxdlKdI-VFOHQ) | [Support-Windows](https://files.bergling.net/folder/yXtgCHyGm5Ag3wAOUXz8lQ) |
+| macOS | [Universal MeshAgent](https://files.bergling.net/f/Rsaw2cEQwXPIhAz1THWCBw) | [Support-Mac](https://files.bergling.net/folder/k1Om95nhz8xxI0eStwxQcg) |
+| Linux | [MeshAgent](https://files.bergling.net/f/DEBpNVErVhxVPTDh9aP0Jw) | [Support-Linux](https://files.bergling.net/folder/-xciEeyVNfftWskSUF_M-A) |
+| Android / mobile | [MeshCentral APK](https://files.bergling.net/f/OiZz8lopZmvNSbaWZtgimA) | [Support-Mobil](https://files.bergling.net/folder/rVYTNJHGF-gz3i8NMDcBug) |
+
+All files: <https://files.bergling.net/>
+
+These are external downloads. The app opens them in a new tab with
+`noopener noreferrer`; it does not proxy or inspect them. If a file is replaced
+on the file host, update the direct link in `web/index.html` and the route test
+in `internal/httpapi/server_test.go`.
+
+The platform folders also contain secondary builds, such as Windows MeshAgent
+architectures and macOS ARM/Intel archives.
+
+---
+
 ## Decisions
 
 | # | Decision |

@@ -80,7 +80,37 @@ func TestPublicRoot(t *testing.T) {
 	if !strings.Contains(rec.Body.String(), "Remote support for humans") {
 		t.Fatalf("public page content missing: %s", rec.Body.String())
 	}
+	if !strings.Contains(rec.Body.String(), "MeshCentral Assistant") {
+		t.Fatal("downloads section missing")
+	}
+	if !strings.Contains(rec.Body.String(), "https://files.bergling.net/f/5ntESNaMTdxdlKdI-VFOHQ") {
+		t.Fatal("Windows Assistant download link missing")
+	}
+	if !strings.Contains(rec.Body.String(), "https://files.bergling.net/folder/yXtgCHyGm5Ag3wAOUXz8lQ") {
+		t.Fatal("Windows folder link missing")
+	}
 	if strings.Contains(rec.Body.String(), "Support queue") {
+		t.Fatal("public page leaked admin content")
+	}
+}
+
+func TestMeshCentralPage(t *testing.T) {
+	s := newTestServer(t)
+	rec := request(t, s.PublicHandler(), http.MethodGet, "http://localhost:8080/meshcentral", nil, "")
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d", rec.Code)
+	}
+	body := rec.Body.String()
+	if !strings.Contains(body, "How MeshCentral remote support works") {
+		t.Fatalf("MeshCentral page content missing")
+	}
+	for _, secret := range []string{"files.bergling.net", "mesh-central.bergling.net", "web.bergling.internal", "github.com/RogerBergling"} {
+		if strings.Contains(body, secret) {
+			t.Fatalf("MeshCentral page leaked deployment detail %q", secret)
+		}
+	}
+	if strings.Contains(body, "Support queue") {
 		t.Fatal("public page leaked admin content")
 	}
 }

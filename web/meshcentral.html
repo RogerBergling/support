@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Remote — MeshCentral</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-name">Remote</span>
+      </div>
+      <div class="header-actions">
+        <a class="header-link" href="/">Support</a>
+        <a class="header-link" href="/#downloads">Downloads</a>
+        <a class="header-link" href="/meshcentral">MeshCentral</a>
+        <span class="badge">Technical overview</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap doc-page">
+    <section class="page-hero">
+      <p class="eyebrow">Educational technical overview</p>
+      <h1>How MeshCentral remote support works</h1>
+      <p class="lede">
+        MeshCentral is an open-source remote management platform. This page
+        explains its technical model: how agents connect, how administrators
+        reach devices, and where the security boundaries sit.
+      </p>
+      <p class="notice notice-warn">
+        This page is educational. It intentionally contains no live endpoints,
+        hostnames, credentials, customer data, or deployment-specific links.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Main components</h2>
+      <div class="doc-grid">
+        <article class="card">
+          <p class="card-kicker">Server</p>
+          <h3>MeshCentral server</h3>
+          <p>
+            Coordinates agents, administrators, permissions, sessions, and
+            audit events. It keeps its state in a local database and server
+            data directories.
+          </p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Agent</p>
+          <h3>MeshAgent</h3>
+          <p>
+            Runs on the managed device and makes an outbound TLS connection.
+            It does not require an inbound port or a port-forward on the
+            customer's firewall.
+          </p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Administration</p>
+          <h3>Browser interface</h3>
+          <p>
+            Administrators use a private web interface. The browser opens a
+            WebSocket for live terminal and desktop sessions.
+          </p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Data</p>
+          <h3>Configuration and history</h3>
+          <p>
+            Device groups, permissions, certificates, sessions, and backups are
+            stored in dedicated server volumes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Connection flow</h2>
+      <pre class="flow-diagram">Customer device
+  └── MeshAgent
+        │ outbound TLS
+        ▼
+  TLS/SNI-aware proxy or direct TLS endpoint
+        │ TCP/TLS passthrough
+        ▼
+  MeshCentral agent-facing listener
+
+Private admin browser
+  └── authenticated TLS / WebSocket
+        ▼
+  MeshCentral administration listener
+        │
+        ▼
+  MeshCentral server ── relays the authorized session ── MeshAgent</pre>
+      <p>
+        The agent connects outward. The administrator connects to the server.
+        The browser never connects directly to the customer device; the
+        MeshCentral server relays the authorized session to the already
+        connected agent.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Agent enrollment and identity</h2>
+      <div class="doc-grid">
+        <div class="doc-copy">
+          <h3>Installers are credentials</h3>
+          <p>
+            An agent installer or invitation contains the information required
+            to join a device group. Treat it as sensitive enrollment material,
+            not as a public download for arbitrary use.
+          </p>
+          <p>
+            A device should be enrolled into a deliberately chosen group. The
+            group determines which support staff can see or control it.
+          </p>
+        </div>
+        <div class="doc-copy">
+          <h3>Lifecycle</h3>
+          <ol class="steps">
+            <li>The administrator creates or selects a device group.</li>
+            <li>An installer or invitation is generated for that group.</li>
+            <li>The agent connects outbound and joins the group.</li>
+            <li>The device appears in the inventory with platform and state.</li>
+            <li>Revocation removes access and invalidates enrollment material.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Administrator sessions</h2>
+      <p>
+        After authentication, MeshCentral maps the administrator to a device
+        group and its permissions. Terminal, desktop, file, and device-sharing
+        rights are separate capabilities and should be granted independently.
+      </p>
+      <ul class="ticks">
+        <li>Use per-staff accounts; do not share the initial administrator.</li>
+        <li>Require a second factor and a password policy.</li>
+        <li>Apply least privilege through device groups.</li>
+        <li>Review authentication and activity logs regularly.</li>
+        <li>Remove departed staff and decommissioned devices promptly.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Security boundaries</h2>
+      <div class="security-grid">
+        <div>
+          <h3>Public surface is agent-only</h3>
+          <p>
+            The public TLS path should reach only the agent-facing listener.
+            It must not expose the administrator login interface.
+          </p>
+        </div>
+        <div>
+          <h3>Administration stays private</h3>
+          <p>
+            Bind the admin listener to loopback, a LAN/VPN address, or a
+            private reverse proxy. A private DNS name alone is not access
+            control.
+          </p>
+        </div>
+        <div>
+          <h3>Do not terminate agent TLS twice</h3>
+          <p>
+            MeshCentral terminates agent TLS itself. A front proxy should use
+            TCP/TLS passthrough and SNI routing, not HTTPS termination and
+            re-encryption.
+          </p>
+        </div>
+        <div>
+          <h3>Origin checks are explicit</h3>
+          <p>
+            The admin WebSocket checks browser origins. Use an explicit
+            hostname allowlist and preserve the external Host and Origin
+            headers through any private proxy.
+          </p>
+        </div>
+        <div>
+          <h3>Keep certificate verification on</h3>
+          <p>
+            Use valid TLS certificates and verified hostnames. Do not disable
+            host-key or certificate verification to work around a proxy
+            problem.
+          </p>
+        </div>
+        <div>
+          <h3>Bootstrap is temporary</h3>
+          <p>
+            Allow new account creation only long enough to create the first
+            administrator and enroll MFA, then disable it and regenerate the
+            configuration.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Data, backups, and recovery</h2>
+      <div class="doc-grid">
+        <article class="card">
+          <p class="card-kicker">Persistent state</p>
+          <h3>Server volumes</h3>
+          <p>
+            Keep configuration, certificates, the local database, user files,
+            backup archives, and optional recordings in persistent volumes.
+            Do not use network filesystems that cannot provide reliable file
+            locking.
+          </p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Recovery</p>
+          <h3>Restore is part of the design</h3>
+          <p>
+            Backups are encrypted and should be stored off the server. Test a
+            restore on an isolated instance before trusting the backup for
+            production recovery.
+          </p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Secrets</p>
+          <h3>Generated configuration</h3>
+          <p>
+            The generated server configuration can contain backup credentials
+            and other secrets. Mount it read-only, exclude it from Git, and
+            restrict host access.
+          </p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Updates</p>
+          <h3>Controlled image updates</h3>
+          <p>
+            Treat the MeshCentral image as a reviewed dependency. Update by
+            pinning a new version, regenerating and validating configuration,
+            and recreating the container. Do not rely on the application's
+            built-in updater inside a container.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>Operational checklist</h2>
+      <ul class="ticks">
+        <li>Only the intended agent endpoint is reachable from the internet.</li>
+        <li>The admin interface is reachable only through the private path.</li>
+        <li>MFA and password policy are enforced for every administrator.</li>
+        <li>New-account bootstrap is disabled after initial setup.</li>
+        <li>Device groups and permissions are least-privilege.</li>
+        <li>TLS and hostname verification are enabled everywhere.</li>
+        <li>Encrypted backups exist off the server and a restore was tested.</li>
+        <li>Agent installers and invitations are stored as sensitive material.</li>
+        <li>Revocation and offboarding procedures are documented.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>Where to go next</h2>
+      <p>
+        For the support portal, return to the <a href="/">support home page</a>
+        or the <a href="/#downloads">client downloads</a>. Detailed deployment
+        material belongs in the deployment repository, not on this public
+        educational page.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Remote · MeshCentral technical overview</p>
+      <p class="muted">Educational only. No live endpoints or customer data.</p>
+    </div>
+  </footer>
+</body>
+</html>

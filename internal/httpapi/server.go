@@ -96,6 +96,12 @@ func (s *Server) publicMux() *http.ServeMux {
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		s.servePage(w, "index.html")
 	})
+	mux.HandleFunc("GET /meshcentral", func(w http.ResponseWriter, r *http.Request) {
+		s.servePage(w, "meshcentral.html")
+	})
+	mux.HandleFunc("GET /meshcentral/{$}", func(w http.ResponseWriter, r *http.Request) {
+		s.servePage(w, "meshcentral.html")
+	})
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.FileServer(http.FS(web.Assets))))
 	mux.HandleFunc("POST /api/tickets", s.handleCreateTicket)
 	mux.HandleFunc("GET /api/tickets/me", s.handleTicketStatus)

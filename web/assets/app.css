@@ -168,6 +168,14 @@ a:hover {
 
 @media (max-width: 560px) {
   .header-link {
+    font-size: 0.8rem;
+  }
+
+  .header-actions {
+    gap: 0.55rem;
+  }
+
+  .header-actions .badge {
     display: none;
   }
 }
@@ -260,6 +268,164 @@ p {
   border-left-color: var(--warn);
   background: linear-gradient(90deg, var(--warn-bg), transparent);
   color: var(--warn);
+}
+
+.downloads {
+  margin-top: 3.5rem;
+}
+
+.download-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.download-head h2 {
+  margin: 0.2rem 0 0.5rem;
+}
+
+.download-head .muted {
+  max-width: 62ch;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.download-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.download-card p {
+  font-size: 0.9rem;
+}
+
+.download-card .button-row {
+  margin-top: auto;
+  padding-top: 1rem;
+  gap: 0.5rem;
+}
+
+.download-card .button {
+  padding-inline: 0.8rem;
+}
+
+.download-alt {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.download-alt a {
+  color: var(--accent);
+}
+
+.download-note {
+  max-width: 82ch;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.doc-page {
+  max-width: 1000px;
+}
+
+.page-hero {
+  padding-top: 1rem;
+}
+
+.page-hero h1 {
+  max-width: 18ch;
+}
+
+.page-hero .notice {
+  max-width: 100%;
+}
+
+.doc-section {
+  margin-top: 3rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.doc-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.55rem;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.doc-copy {
+  padding: 1rem 0;
+}
+
+.doc-copy h3 {
+  margin-bottom: 0.45rem;
+}
+
+.doc-copy p,
+.doc-section > p {
+  color: var(--ink-soft);
+  max-width: 80ch;
+}
+
+.flow-diagram {
+  margin-top: 1rem;
+  padding: 1.2rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #080b0f;
+  color: #e6edf3;
+  font: 0.82rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+}
+
+.steps {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.8rem 0 0 1.2rem;
+  color: var(--ink-soft);
+}
+
+.steps li {
+  padding-left: 0.25rem;
+}
+
+@media (max-width: 1000px) {
+  .download-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .download-grid,
+  .doc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .download-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 .grid {

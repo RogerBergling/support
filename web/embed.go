@@ -8,7 +8,7 @@ import (
 
 // FS contains the public and admin pages plus assets.
 //
-//go:embed index.html admin.html assets/*
+//go:embed index.html admin.html meshcentral.html assets/*
 var FS embed.FS
 
 // Assets is the subtree served at /assets/.

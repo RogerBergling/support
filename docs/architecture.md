@@ -174,6 +174,8 @@ source-IP ACL.
 - Renders the landing page, ticket form, waiting room, consent UI, and chat.
 - Creates tickets with high-entropy IDs and an HttpOnly ticket cookie.
 - Serves no admin route and no agent enrollment route.
+- Serves the static `/meshcentral` educational page with no live endpoints,
+  personal links, or internal deployment details.
 - Rate limits ticket creation and enforces a global queue cap.
 - Uses server-rendered HTML plus small ES modules; strict CSP, no third-party
   scripts, no CDN.
