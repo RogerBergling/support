@@ -62,7 +62,7 @@ The front page downloads are hosted on `files.bergling.net`:
 | Windows | [MeshCentral Assistant](https://files.bergling.net/f/5ntESNaMTdxdlKdI-VFOHQ) | [Support-Windows](https://files.bergling.net/folder/yXtgCHyGm5Ag3wAOUXz8lQ) |
 | macOS | [Universal MeshAgent](https://files.bergling.net/f/Rsaw2cEQwXPIhAz1THWCBw) | [Support-Mac](https://files.bergling.net/folder/k1Om95nhz8xxI0eStwxQcg) |
 | Linux | [MeshAgent](https://files.bergling.net/f/DEBpNVErVhxVPTDh9aP0Jw) | [Support-Linux](https://files.bergling.net/folder/-xciEeyVNfftWskSUF_M-A) |
-| Android / mobile | [MeshCentral APK](https://files.bergling.net/f/OiZz8lopZmvNSbaWZtgimA) | [Support-Mobil](https://files.bergling.net/folder/rVYTNJHGF-gz3i8NMDcBug) |
+| Android / mobile | [Google Play](https://play.google.com/store/apps/details?id=com.meshcentral.agent2) + enrollment QR | [Support-Mobil](https://files.bergling.net/folder/rVYTNJHGF-gz3i8NMDcBug) |
 
 All files: <https://files.bergling.net/>
 
@@ -70,6 +70,12 @@ These are external downloads. The app opens them in a new tab with
 `noopener noreferrer`; it does not proxy or inspect them. If a file is replaced
 on the file host, update the direct link in `web/index.html` and the route test
 in `internal/httpapi/server_test.go`.
+
+The Android card shows the official Google Play install link and the MeshCentral
+enrollment QR from `web/assets/mobile-qr.png`. The QR is an enrollment
+invitation, not an app-store link: scanning it can add a device to the support
+group. It is published only with an explicit warning to scan it during a support
+session. Replace the PNG if the invitation is rotated.
 
 The platform folders also contain secondary builds, such as Windows MeshAgent
 architectures and macOS ARM/Intel archives.

@@ -89,8 +89,19 @@ func TestPublicRoot(t *testing.T) {
 	if !strings.Contains(rec.Body.String(), "https://files.bergling.net/folder/yXtgCHyGm5Ag3wAOUXz8lQ") {
 		t.Fatal("Windows folder link missing")
 	}
+	if !strings.Contains(rec.Body.String(), "https://play.google.com/store/apps/details?id=com.meshcentral.agent2") {
+		t.Fatal("Android Play Store link missing")
+	}
+	if !strings.Contains(rec.Body.String(), "/assets/mobile-qr.png") {
+		t.Fatal("Android enrollment QR missing")
+	}
 	if strings.Contains(rec.Body.String(), "Support queue") {
 		t.Fatal("public page leaked admin content")
+	}
+
+	rec = request(t, s.PublicHandler(), http.MethodGet, "http://localhost:8080/assets/mobile-qr.png", nil, "")
+	if rec.Code != http.StatusOK || rec.Body.Len() == 0 {
+		t.Fatalf("mobile QR asset: status=%d bytes=%d", rec.Code, rec.Body.Len())
 	}
 }
 

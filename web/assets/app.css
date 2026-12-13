@@ -292,7 +292,7 @@ p {
 
 .download-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.4rem;
 }
@@ -337,6 +337,38 @@ p {
   margin-top: 1rem;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.qr-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+}
+
+.qr-block img {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  padding: 5px;
+  border-radius: 8px;
+  background: #fff;
+  image-rendering: pixelated;
+}
+
+.qr-title {
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.qr-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
 }
 
 .doc-page {
