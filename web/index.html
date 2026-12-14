@@ -43,6 +43,76 @@
       </p>
     </section>
 
+    <section id="request-section" class="card form-card">
+      <p class="card-kicker">New request</p>
+      <h2>What do you need help with?</h2>
+      <p class="muted">
+        Do not include passwords, personal numbers, or other secrets. A short
+        description is enough.
+      </p>
+      <form id="ticket-form" novalidate>
+        <div class="field">
+          <label for="display-name">Your name</label>
+          <input id="display-name" name="display_name" type="text" maxlength="80"
+                 autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="issue">What is happening?</label>
+          <textarea id="issue" name="issue" rows="5" maxlength="2000" required></textarea>
+        </div>
+        <button class="button" type="submit">Create ticket</button>
+        <p class="meta">
+          This request attaches your public IP and best-effort browser details
+          (OS, browser, screen, timezone, local network address if exposed) so
+          support can diagnose the connection. Only the admin can see them.
+        </p>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="status-section" class="card status-card" hidden>
+      <p class="card-kicker">Ticket <span id="ticket-ref"></span></p>
+      <h2 id="status-title">Waiting for the admin</h2>
+      <p id="status-detail" class="muted"></p>
+      <p id="status-meta" class="meta"></p>
+      <div class="button-row">
+        <button id="close-ticket" class="button button-secondary" type="button">Cancel ticket</button>
+        <button id="new-ticket" class="button button-secondary" type="button" hidden>Create another ticket</button>
+      </div>
+      <p id="status-error" class="form-error" role="alert" hidden></p>
+    </section>
+
+    <section id="view-section" class="card view-card" hidden>
+      <p class="card-kicker">Screen view</p>
+      <h2 id="view-title">The admin wants to view your screen</h2>
+      <p id="view-detail" class="muted"></p>
+      <div class="button-row">
+        <button id="share-screen" class="button" type="button">Share screen</button>
+        <button id="stop-share" class="button button-secondary" type="button" hidden>Stop sharing</button>
+      </div>
+      <video id="self-preview" class="preview" autoplay muted playsinline hidden></video>
+      <canvas id="relay-canvas" hidden></canvas>
+      <p id="view-error" class="form-error" role="alert" hidden></p>
+      <div id="user-chat" class="chat" hidden>
+        <div id="user-chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="user-chat-form" class="chat-form">
+          <input id="user-chat-input" type="text" maxlength="2000" placeholder="Message the admin" autocomplete="off">
+          <button class="button" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="chat-section" class="card chat-card" hidden>
+      <p class="card-kicker">Support chat</p>
+      <h2>Messages with <span id="support-name">Support</span></h2>
+      <div id="chat-log" class="chat-log" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" maxlength="2000" placeholder="Write a message" autocomplete="off">
+        <button class="button" type="submit">Send</button>
+      </form>
+      <p id="chat-error" class="form-error" role="alert" hidden></p>
+    </section>
+
     <section id="downloads" class="downloads" aria-labelledby="downloads-title">
       <div class="download-head">
         <div>
@@ -129,76 +199,6 @@
         clients only when you requested support or your support engineer asked
         you to install one.
       </p>
-    </section>
-
-    <section id="request-section" class="card form-card">
-      <p class="card-kicker">New request</p>
-      <h2>What do you need help with?</h2>
-      <p class="muted">
-        Do not include passwords, personal numbers, or other secrets. A short
-        description is enough.
-      </p>
-      <form id="ticket-form" novalidate>
-        <div class="field">
-          <label for="display-name">Your name</label>
-          <input id="display-name" name="display_name" type="text" maxlength="80"
-                 autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="issue">What is happening?</label>
-          <textarea id="issue" name="issue" rows="5" maxlength="2000" required></textarea>
-        </div>
-        <button class="button" type="submit">Create ticket</button>
-        <p class="meta">
-          This request attaches your public IP and best-effort browser details
-          (OS, browser, screen, timezone, local network address if exposed) so
-          support can diagnose the connection. Only the admin can see them.
-        </p>
-        <p id="form-error" class="form-error" role="alert" hidden></p>
-      </form>
-    </section>
-
-    <section id="status-section" class="card status-card" hidden>
-      <p class="card-kicker">Ticket <span id="ticket-ref"></span></p>
-      <h2 id="status-title">Waiting for the admin</h2>
-      <p id="status-detail" class="muted"></p>
-      <p id="status-meta" class="meta"></p>
-      <div class="button-row">
-        <button id="close-ticket" class="button button-secondary" type="button">Cancel ticket</button>
-        <button id="new-ticket" class="button button-secondary" type="button" hidden>Create another ticket</button>
-      </div>
-      <p id="status-error" class="form-error" role="alert" hidden></p>
-    </section>
-
-    <section id="view-section" class="card view-card" hidden>
-      <p class="card-kicker">Screen view</p>
-      <h2 id="view-title">The admin wants to view your screen</h2>
-      <p id="view-detail" class="muted"></p>
-      <div class="button-row">
-        <button id="share-screen" class="button" type="button">Share screen</button>
-        <button id="stop-share" class="button button-secondary" type="button" hidden>Stop sharing</button>
-      </div>
-      <video id="self-preview" class="preview" autoplay muted playsinline hidden></video>
-      <canvas id="relay-canvas" hidden></canvas>
-      <p id="view-error" class="form-error" role="alert" hidden></p>
-      <div id="user-chat" class="chat" hidden>
-        <div id="user-chat-log" class="chat-log" aria-live="polite"></div>
-        <form id="user-chat-form" class="chat-form">
-          <input id="user-chat-input" type="text" maxlength="2000" placeholder="Message the admin" autocomplete="off">
-          <button class="button" type="submit">Send</button>
-        </form>
-      </div>
-    </section>
-
-    <section id="chat-section" class="card chat-card" hidden>
-      <p class="card-kicker">Support chat</p>
-      <h2>Messages with <span id="support-name">Support</span></h2>
-      <div id="chat-log" class="chat-log" aria-live="polite"></div>
-      <form id="chat-form" class="chat-form">
-        <input id="chat-input" type="text" maxlength="2000" placeholder="Write a message" autocomplete="off">
-        <button class="button" type="submit">Send</button>
-      </form>
-      <p id="chat-error" class="form-error" role="alert" hidden></p>
     </section>
 
     <section class="grid" aria-label="Support lanes">
