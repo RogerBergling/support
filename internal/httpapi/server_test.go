@@ -867,6 +867,13 @@ func TestAssetServing(t *testing.T) {
 	if ct := rec.Header().Get("Content-Type"); !strings.Contains(ct, "text/css") {
 		t.Fatalf("Content-Type = %q", ct)
 	}
+	css := rec.Body.String()
+	if !strings.Contains(css, "color-scheme: dark;") {
+		t.Fatal("dark color scheme is not declared")
+	}
+	if strings.Contains(css, "prefers-color-scheme") {
+		t.Fatal("CSS should not switch away from the standard dark theme")
+	}
 }
 
 func TestHealthEndpoint(t *testing.T) {
