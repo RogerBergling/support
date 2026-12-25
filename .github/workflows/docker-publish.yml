@@ -74,6 +74,7 @@ jobs:
         with:
           image-ref: ghcr.io/rogerbergling/support@${{ steps.build.outputs.digest }}
           format: table
+          scanners: vuln
           vuln-type: os,library
           severity: HIGH,CRITICAL
           ignore-unfixed: true
