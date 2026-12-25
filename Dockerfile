@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM golang:1.26-alpine AS build
+FROM golang:1.26.12-alpine AS build
 
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -27,7 +27,7 @@ RUN CGO_ENABLED=0 go build -trimpath \
       -X github.com/RogerBergling/remote/internal/version.BuildDate=${BUILD_DATE}" \
     -o /out/remote-agent ./cmd/agent
 
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot
 
 LABEL org.opencontainers.image.title="remote" \
       org.opencontainers.image.description="Self-hosted remote support broker" \
